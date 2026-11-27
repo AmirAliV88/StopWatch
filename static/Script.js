@@ -1,6 +1,6 @@
 const $=s=>document.querySelector(s);
 const AppStorageKey = '$Stopwatch';
-const Eh=$('#h'), Em=$('#m'), Es=$('#sec'), Ec=$('#ms'), S=$('#S'), rs=$('#reset'), list=$('#Laps');
+const Eh=$('#h'), Em=$('#m'), Es=$('#sec'), S=$('#S'), rs=$('#reset'), list=$('#Laps');
 let Running=false, Base=0, t0=0, raf=0, iv=0, wl=null, Laps=[], Lb=0, MinV=0, MaxV=0, MinEl=null, MaxElnull=null, cb=null, cw=null;
 const seg={h:'', m:'', s:'', c:''}, p2=n=>n<10?'0'+n:''+n, elapsed=()=>Base+(Running?Date.now()-t0:0);
 
@@ -8,7 +8,7 @@ const seg={h:'', m:'', s:'', c:''}, p2=n=>n<10?'0'+n:''+n, elapsed=()=>Base+(Run
 
 function Render(ms){
    const t=Math.floor(ms/10), c=p2(t%10), s=p2(Math.floor(t/100)%60), m=p2(Math.floor(t/6000)%60), h=p2(Math.floor(t/360000));
-   if(c!==seg.c){seg.c=c;Ec.textContent=c} if(s!==seg.s){seg.s=s;Es.textContent=s;} if(Running){document.title=h+':'+m+':'+s}
+   if(s!==seg.s){seg.s=s;Es.textContent=s;} if(Running){document.title=h+':'+m+':'+s}
    if(m!==seg.m){seg.m=m;Em.textContent=m} if(h!==seg.h){seg.h=h;Eh.textContent=h}
 }
 
