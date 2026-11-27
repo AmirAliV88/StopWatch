@@ -1,0 +1,17 @@
+* { margin: 0; padding: 0; overflow: hidden; transition: 1s; }
+@font-face { font-family: ArialRounded; src: url(./Arial\ Rounded\ Bold.ttf); }
+body { background: #111; font: 900 280px ArialRounded; color: #ddb; }
+
+h1.Timer { font-size: 50%; text-align: center; opacity: .8; margin: 150px; color: rgb(247, 247, 193, .9); }
+
+.split { opacity: .4; }
+
+button { 
+   display: inline-block; position: sticky; bottom: 42%; color: inherit; font-size: 10%; background-color: rgba(255,255,255,.10); 
+   border-radius: 22px; gap: 5; padding: 12px 22px; border: none;  left: 38%;
+   box-shadow: inset 2px 2px 7px #86868677, inset 2px -2px 7px #86868677, inset -2px 2px 7px #86868677, inset -2px -2px 7px #86868677;
+}
+button:hover { border-radius: 28px; }
+
+#S { color: rgb(177, 252, 157); left: 52%; }
+#S.Run { color: rgb(247, 147, 147); }
