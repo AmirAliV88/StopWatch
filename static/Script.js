@@ -1,8 +1,8 @@
 const $=s=>document.querySelector(s);
 const AppStorageKey = '$Stopwatch';
 const Eh=$('#h'), Em=$('#m'), Es=$('#sec'), S=$('#S'), rs=$('#reset'), list=$('#Laps');
-let Running=false, Base=0, t0=0, raf=0, iv=0, wl=null, Laps=[], Lb=0, MinV=0, MaxV=0, MinEl=null, MaxElnull=null, cb=null, cw=null;
-const seg={h:'', m:'', s:'', c:''}, p2=n=>n<10?'0'+n:''+n, elapsed=()=>Base+(Running?Date.now()-t0:0);
+let Running=false, Base=0, t0=0, raf=0, iv=0, wl=null, Laps=[], Lb=0, MinV=0, MaxV=0, MinEl=null, MaxEl=null, cb=null, cw=null;
+const seg={h:'', m:'', s:'', c:''}, p2=n=>n<10?'0'+n:''+n, eLapsed=()=>Base+(Running?Date.now()-t0:0);
 
 
 
@@ -18,10 +18,10 @@ function fmt(ms){
 }
 
 
-function frame(){ Render(elapsed()); raf=requestAnimationFrame(frame) }
+function frame(){ Render(eLapsed()); raf=requestAnimationFrame(frame) }
 function loopOn(){
   cancelAnimationFrame(raf); clearInterval(iv);
-  if(document.hidden) iv=setInterval(()=>render(elapsed()), 1000); else raf=requestAnimationFrame(frame);
+  if(document.hidden) iv=setInterval(()=>render(eLapsed()), 1000); else raf=requestAnimationFrame(frame);
 }
 function loopOff(){ cancelAnimationFrame(raf); clearInterval(iv) }
 async function lock(){
@@ -30,7 +30,7 @@ async function lock(){
    }catch(e){}
 }
 function unlock(){ try{ wl&&wl.release() } catch(e){}; wl=null }
-document.addEventListener('visibilitychange',()=>{ if(Running){ loopOn(); if(!document.hidden)lock() } else Render(elapsed()); });
+document.addEventListener('visibilitychange',()=>{ if(Running){ loopOn(); if(!document.hidden)lock() } else Render(eLapsed()); });
 
 
 function setTint(b,t){ b.classList.toggle('go', t==='go'); b.classList.toggle('stop', t==='stop') }
@@ -48,23 +48,20 @@ function ui(){
 }
 
 
-//!!!
 function start(){ Running=true; t0=Date.now(); loopOn(); lock(); ui(); save() }
-function pause(){ Base=elapsed(); Running=false; loopOff(); Render(Base); unlock(); document.title='StopWatch'; ui(); save() }
+function pause(){ Base=eLapsed(); Running=false; loopOff(); Render(Base); unlock(); document.title='StopWatch'; ui(); save() }
 function reset(){
-  Base=0; Running=false; lapBase=0; laps=[]; list.innerHTML=''; minEl=maxEl=cb=cw=null;
+  Base=0; Running=false; lapBase=0; Laps=[]; list.innerHTML=''; minEl=maxEl=cb=cw=null;
   Render(0); document.title='StopWatch'; ui(); save();
 }
 
 
-//!!!
 function mark(){
    if(cb!==MinEl){cb&&cb.classList.remove('best'); MinEl.classList.add('best'); cb=MinEl}
    if(cw!==MaxEl){cw&&cw.classList.remove('worst'); MaxEl.classList.add('worst'); cw=MaxEl}
 }
 
 
-//!!!
 function addRow(n, sp, tot) {
    const li=document.createElement('li');
    li.innerHTML='<span>دور '+n.toLocaleString('fa-IR')+'</span><span class="sp">'+fmt(sp)+'</span><span>'+fmt(tot)+'</span>';
@@ -74,17 +71,17 @@ function addRow(n, sp, tot) {
 }
 
 
-//!!!
 function lap(){
-   const tot=elapsed(), sp=tot-lapBase; lapBase=tot; laps.push([ sp, tot ]); addRow(laps.length, sp, tot); save();
+   const tot=eLapsed(), sp=tot-lapBase; lapBase=tot; Laps.push([ sp, tot ]); addRow(Laps.length, sp, tot); save();
 }
 
 
 S.addEventListener('click', ()=>Running?pause():start()); rs.addEventListener('click', ()=>Running?lap():reset());
+document.addEventListener("keydown", e=>{ e.code==='Space' && Running?loopOff()+pause():start() })
 
 
 function save(){ 
-   try { localStorage.setItem(AppStorageKey, JSON.stringify({ b:Base, t:t0, r:Running, l:laps, lb:lapBase })) } catch(e){} 
+   try { localStorage.setItem(AppStorageKey, JSON.stringify({ b:Base, t:t0, r:Running, l:Laps, lb:lapBase })) } catch(e){} 
 }
 
 
@@ -92,11 +89,11 @@ function load(){
    try {
       const d=JSON.parse(localStorage.getItem(AppStorageKey)||'null');
       if (d && typeof d.b==='number' ){
-         Base=d.b; t0=d.t||0; Running=!!d.r; lapBase=d.lb||0; laps=Array.isArray(d.l)?d.l:[]; laps.forEach((x,i)=>addRow(i+1, x[0], x[1], false));
+         Base=d.b; t0=d.t||0; Running=!!d.r; lapBase=d.lb||0; Laps=Array.isArray(d.l)?d.l:[]; Laps.forEach((x,i)=>addRow(i+1, x[0], x[1], false));
       }
    } catch (e){}
 }
 
 
 
-load();   Render(elapsed());   ui();   if(Running){ loopOn(); lock() }
+load();   Render(eLapsed());   ui();   if(Running){ loopOn(); lock() }
