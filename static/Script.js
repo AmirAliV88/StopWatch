@@ -77,7 +77,7 @@ function lap(){
 
 
 S.addEventListener('click', ()=>Running?pause():start()); rs.addEventListener('click', ()=>Running?lap():reset());
-document.addEventListener("keydown", e=>{ e.code==='Space' && Running?loopOff()+pause():start() })
+document.addEventListener("keydown", e=>{ if (e.code==='Space') Running?loopOff()+pause():start() })
 
 
 function save(){ 
